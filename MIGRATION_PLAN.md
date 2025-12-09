@@ -136,3 +136,63 @@ response = requests.post("http://localhost:11434/api/generate", json={
 ```
 
 ---
+
+
+## Target Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                    TARGET ARCHITECTURE (Cloud)                       │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                      │
+│  ┌──────────────┐         ┌────────────────────────────────────┐   │
+│  │  foods.json  │────────▶│        Upstash Vector               │   │
+│  │  (90 items)  │  Text   │  ┌──────────────────────────────┐  │   │
+│  └──────────────┘  Only   │  │  Built-in Embedding Model    │  │   │
+│                           │  │  mixedbread-ai/mxbai-embed   │  │   │
+│                           │  │  1024 dim, 512 seq length    │  │   │
+│                           │  └──────────────────────────────┘  │   │
+│                           │              │                      │   │
+│                           │              ▼                      │   │
+│                           │  ┌──────────────────────────────┐  │   │
+│                           │  │    Vector Storage (Cloud)    │  │   │
+│                           │  │    Cosine Similarity         │  │   │
+│                           │  └──────────────────────────────┘  │   │
+│                           └────────────────────────────────────┘   │
+│                                          │                          │
+│  ┌──────────────┐                        │                          │
+│  │  User Query  │────────────────────────┘                          │
+│  └──────────────┘                                                   │
+│         │                                                           │
+│         │              ┌────────────────────────────────────┐      │
+│         └─────────────▶│          Groq Cloud API            │      │
+│                        │  ┌──────────────────────────────┐  │      │
+│                        │  │   llama-3.1-8b-instant       │  │      │
+│                        │  │   LPU Inference Engine       │  │      │
+│                        │  └──────────────────────────────┘  │      │
+│                        └────────────────────────────────────┘      │
+│                                          │                          │
+│                                          ▼                          │
+│                               ┌─────────────────┐                   │
+│                               │   RAG Answer    │                   │
+│                               └─────────────────┘                   │
+│                                                                      │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+### Target Configuration
+
+| Component | Configuration |
+|-----------|---------------|
+| **Upstash Vector URL** | `https://communal-garfish-93384-gcp-usc1-vector.upstash.io` |
+| **Embedding Model** | `mixedbread-ai/mxbai-embed-large-v1` (built-in) |
+| **Embedding Dimensions** | 1024 |
+| **Max Sequence Length** | 512 tokens |
+| **MTEB Score** | 64.68 |
+| **Similarity Metric** | Cosine similarity |
+| **Groq Model** | `llama-3.1-8b-instant` |
+| **Groq Max Tokens** | 1024 |
+
+---
+
+
