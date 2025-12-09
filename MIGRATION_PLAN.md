@@ -264,3 +264,53 @@ index = Index(
 ```
 
 ---
+
+### Embedding Strategy: Ollama → Upstash Built-in Embeddings
+
+| Aspect | Before (Ollama) | After (Upstash) |
+|--------|-----------------|-----------------|
+| **Model** | mxbai-embed-large | mixedbread-ai/mxbai-embed-large-v1 |
+| **Location** | Local API call | Built-in (automatic) |
+| **Input** | Text → Manual API → Vector | Text → Auto-vectorized |
+| **Code Required** | `get_embedding()` function | None (deleted) |
+| **Data Format** | Pre-computed embeddings | Raw text |
+
+#### BEFORE: Manual Embedding with Ollama
+
+```python
+# REMOVE - This entire function is no longer needed
+def get_embedding(text):
+    response = requests.post("http://localhost:11434/api/embeddings", json={
+        "model": "mxbai-embed-large",
+        "prompt": text
+    })
+    return response.json()["embedding"]
+
+# Manual embedding before storage
+emb = get_embedding(enriched_text)
+collection.add(documents=[text], embeddings=[emb], ids=[id])
+```
+
+#### AFTER: Automatic Embedding with Upstash
+
+```python
+# Upstash handles embedding automatically - just send text!
+index.upsert(vectors=[{
+    "id": item["id"],
+    "data": enriched_text,  # Raw text - auto-embedded
+    "metadata": {"text": item["text"], "region": region}
+}])
+
+# Query with raw text - auto-embedded
+results = index.query(data=question, top_k=3)
+```
+
+#### Key Benefits
+
+- ✅ **Delete `get_embedding()` function** - No longer needed
+- ✅ **Remove Ollama dependency** - No localhost:11434 calls
+- ✅ **Simplified upsert** - Send `data` (text) not `embeddings` (vectors)
+- ✅ **Simplified query** - Send `data` (text) not `query_embeddings`
+- ✅ **Same model quality** - Both use mxbai-embed-large architecture
+
+---
