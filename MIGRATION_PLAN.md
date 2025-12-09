@@ -416,3 +416,146 @@ def migrate_data_to_upstash(food_data, index):
 ```
 
 ---
+
+
+## LLM Migration (Ollama → Groq Cloud)
+
+### Key Differences
+
+| Aspect | Ollama (Local) | Groq Cloud |
+|--------|----------------|------------|
+| **Model** | llama3.2 | llama-3.1-8b-instant |
+| **Endpoint** | localhost:11434 | api.groq.com |
+| **Authentication** | None | Bearer Token |
+| **Response Format** | Custom JSON | OpenAI-compatible |
+| **Streaming** | Optional | Supported |
+| **Rate Limits** | Hardware-bound | API limits |
+| **Latency** | ~2-10s (hardware dependent) | ~100-500ms (LPU) |
+
+### Groq API Reference
+
+#### Basic Completion
+
+```python
+from groq import Groq
+
+client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+
+completion = client.chat.completions.create(
+    model="llama-3.1-8b-instant",
+    messages=[
+        {"role": "system", "content": "You are a helpful food expert."},
+        {"role": "user", "content": prompt}
+    ],
+    temperature=0.7,
+    max_tokens=1024
+)
+
+answer = completion.choices[0].message.content
+```
+
+#### Streaming Response
+
+```python
+completion = client.chat.completions.create(
+    model="llama-3.1-8b-instant",
+    messages=[{"role": "user", "content": prompt}],
+    stream=True
+)
+
+for chunk in completion:
+    print(chunk.choices[0].delta.content or "", end="")
+```
+
+### Migration Steps for LLM
+
+#### Step 1: Install Groq SDK
+
+```bash
+pip install groq
+```
+
+#### Step 2: Remove Ollama LLM Code
+
+```python
+# REMOVE:
+response = requests.post("http://localhost:11434/api/generate", json={
+    "model": LLM_MODEL,
+    "prompt": prompt,
+    "stream": False
+})
+answer = response.json()["response"].strip()
+```
+
+#### Step 3: Initialize Groq Client
+
+```python
+# ADD:
+from groq import Groq
+
+groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+```
+
+#### Step 4: Update Generation Function
+
+```python
+def generate_answer(prompt, context):
+    """Generate answer using Groq Cloud API"""
+    
+    system_prompt = """You are a knowledgeable food expert assistant. 
+    Use the provided context to answer questions about food accurately. 
+    If the context doesn't contain relevant information, say so."""
+    
+    full_prompt = f"""Use the following context to answer the question.
+
+Context:
+{context}
+
+Question: {prompt}
+Answer:"""
+    
+    try:
+        completion = groq_client.chat.completions.create(
+            model="llama-3.1-8b-instant",
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": full_prompt}
+            ],
+            temperature=0.7,
+            max_tokens=1024,
+            top_p=1
+        )
+        return completion.choices[0].message.content.strip()
+    
+    except Exception as e:
+        return f"Error generating response: {str(e)}"
+```
+
+### Groq Rate Limits
+
+| Tier | Requests/Minute | Tokens/Minute | Tokens/Day |
+|------|-----------------|---------------|------------|
+| Free | 30 | 6,000 | 500,000 |
+| Pro | 100 | 100,000 | Unlimited |
+
+### Rate Limit Handling
+
+```python
+import time
+from groq import RateLimitError
+
+def generate_with_retry(prompt, max_retries=3):
+    """Generate with exponential backoff for rate limits"""
+    for attempt in range(max_retries):
+        try:
+            return generate_answer(prompt)
+        except RateLimitError as e:
+            if attempt < max_retries - 1:
+                wait_time = 2 ** attempt  # 1, 2, 4 seconds
+                print(f"⏳ Rate limited. Waiting {wait_time}s...")
+                time.sleep(wait_time)
+            else:
+                raise e
+```
+
+---
