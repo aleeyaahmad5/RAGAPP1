@@ -236,4 +236,31 @@ response = requests.post("http://localhost:11434/api/generate", json={
 ```
 
 ---
+## Vector Database Migration (ChromaDB → Upstash Vector)
 
+### Architecture Changes: ChromaDB → Upstash Vector
+
+| Aspect | ChromaDB | Upstash Vector |
+|--------|----------|----------------|
+| **Storage Type** | Local SQLite | Cloud-hosted |
+| **Authentication** | None (local) | REST Token |
+| **Infrastructure** | Self-managed | Serverless |
+| **Scaling** | Manual | Automatic |
+| **Availability** | Local uptime | 99.9% SLA |
+
+### Upstash Vector Client Setup
+
+```python
+from upstash_vector import Index
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+index = Index(
+    url=os.getenv("UPSTASH_VECTOR_REST_URL"),
+    token=os.getenv("UPSTASH_VECTOR_REST_TOKEN")
+)
+```
+
+---
