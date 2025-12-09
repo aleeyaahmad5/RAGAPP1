@@ -46,3 +46,93 @@ This document outlines a comprehensive migration plan for transitioning a Python
 - ✅ **Reduced Complexity** - Fewer moving parts in the system
 
 ---
+
+## Current Architecture Analysis
+
+### System Overview
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                    CURRENT ARCHITECTURE (Local)                      │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                      │
+│  ┌──────────────┐    ┌─────────────────┐    ┌───────────────────┐  │
+│  │  foods.json  │───▶│  Ollama Server  │───▶│    ChromaDB       │  │
+│  │  (90 items)  │    │  (Embeddings)   │    │  (Local Storage)  │  │
+│  └──────────────┘    │  mxbai-embed    │    │  chroma_db/       │  │
+│                      └─────────────────┘    └───────────────────┘  │
+│                              │                        │             │
+│                              │                        │             │
+│  ┌──────────────┐            │                        │             │
+│  │  User Query  │────────────┼────────────────────────┘             │
+│  └──────────────┘            │                                      │
+│         │                    ▼                                      │
+│         │           ┌─────────────────┐                             │
+│         └──────────▶│  Ollama Server  │                             │
+│                     │  (LLM Response) │                             │
+│                     │  llama3.2       │                             │
+│                     └─────────────────┘                             │
+│                              │                                      │
+│                              ▼                                      │
+│                     ┌─────────────────┐                             │
+│                     │   RAG Answer    │                             │
+│                     └─────────────────┘                             │
+│                                                                      │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+### Current Implementation Details
+
+| Aspect | Details |
+|--------|---------|
+| **Data Source** | `foods.json` - 90 food items with text, region, and type |
+| **Vector DB** | ChromaDB PersistentClient at `./chroma_db` |
+| **Collection** | `foods` collection |
+| **Embedding Model** | Ollama `mxbai-embed-large` |
+| **Embedding Endpoint** | `http://localhost:11434/api/embeddings` |
+| **LLM Model** | Ollama `llama3.2` |
+| **LLM Endpoint** | `http://localhost:11434/api/generate` |
+| **Similarity Metric** | Cosine similarity (ChromaDB default) |
+| **Top K Results** | 3 documents per query |
+
+### Current Code Flow
+
+```python
+# 1. Embedding Generation
+def get_embedding(text):
+    response = requests.post("http://localhost:11434/api/embeddings", json={
+        "model": "mxbai-embed-large",
+        "prompt": text
+    })
+    return response.json()["embedding"]
+
+# 2. Document Indexing (Manual)
+emb = get_embedding(enriched_text)
+collection.add(
+    documents=[item["text"]],
+    embeddings=[emb],
+    ids=[item["id"]]
+)
+
+# 3. Query Processing
+q_emb = get_embedding(question)
+results = collection.query(query_embeddings=[q_emb], n_results=3)
+
+# 4. LLM Generation
+response = requests.post("http://localhost:11434/api/generate", json={
+    "model": "llama3.2",
+    "prompt": prompt,
+    "stream": False
+})
+```
+
+### Current Dependencies
+
+```
+- chromadb (vector storage)
+- requests (HTTP client for Ollama)
+- json (data loading)
+- os (file system operations)
+```
+
+---
