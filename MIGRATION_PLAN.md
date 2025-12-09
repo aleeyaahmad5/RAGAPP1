@@ -196,3 +196,44 @@ response = requests.post("http://localhost:11434/api/generate", json={
 ---
 
 
+## Architecture Comparison
+
+### Side-by-Side Comparison
+
+| Feature | Current (Local) | Target (Cloud) |
+|---------|-----------------|----------------|
+| **Vector Storage** | ChromaDB (local SQLite) | Upstash Vector (serverless) |
+| **Embedding Generation** | Manual via Ollama API | Automatic (Upstash built-in) |
+| **Embedding Model** | mxbai-embed-large | mixedbread-ai/mxbai-embed-large-v1 |
+| **Embedding Dimensions** | Variable | 1024 (fixed) |
+| **LLM Provider** | Ollama (local) | Groq Cloud |
+| **LLM Model** | llama3.2 | llama-3.1-8b-instant |
+| **Infrastructure** | Local machine | Cloud-hosted |
+| **Scaling** | Limited by hardware | Auto-scaling |
+| **Availability** | Depends on local uptime | 99.9% SLA |
+| **Latency** | Network + local compute | Network only |
+| **Cost** | Electricity + hardware | Usage-based pricing |
+
+### Data Flow Comparison
+
+#### Current Data Flow (7 steps)
+```
+1. Load food item from JSON
+2. Enrich text with metadata
+3. Send to Ollama for embedding
+4. Receive embedding vector
+5. Store embedding + document in ChromaDB
+6. Query: Send question to Ollama for embedding
+7. Search ChromaDB with query embedding
+```
+
+#### Target Data Flow (4 steps)
+```
+1. Load food item from JSON
+2. Enrich text with metadata
+3. Send raw text to Upstash (auto-embeds)
+4. Query: Send question text to Upstash (auto-embeds + searches)
+```
+
+---
+
