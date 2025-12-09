@@ -559,3 +559,267 @@ def generate_with_retry(prompt, max_retries=3):
 ```
 
 ---
+
+## Implementation Plan
+
+### Phase 1: Environment Setup (Day 1)
+
+- [ ] Install new dependencies (`upstash-vector`, `groq`, `python-dotenv`)
+- [ ] Verify `.env` file has all required credentials
+- [ ] Test Upstash Vector connection
+- [ ] Test Groq API connection
+
+### Phase 2: Vector Database Migration (Day 2-3)
+
+- [ ] Create backup of current ChromaDB data
+- [ ] Implement Upstash Vector client initialization
+- [ ] Create data migration script
+- [ ] Run migration and verify document count
+- [ ] Test query functionality
+- [ ] Remove ChromaDB dependencies
+
+### Phase 3: LLM Migration (Day 4-5)
+
+- [ ] Implement Groq client initialization
+- [ ] Update generate function with Groq API
+- [ ] Implement error handling and rate limiting
+- [ ] Test response quality
+- [ ] Remove Ollama dependencies
+
+### Phase 4: Integration & Testing (Day 6-7)
+
+- [ ] Integration testing of full RAG pipeline
+- [ ] Performance benchmarking
+- [ ] Error scenario testing
+- [ ] Documentation updates
+- [ ] Code cleanup
+
+### Phase 5: Deployment (Day 8)
+
+- [ ] Final review
+- [ ] Delete local ChromaDB files
+- [ ] Update README
+- [ ] Tag release
+
+---
+
+## Code Structure Changes
+
+### File Changes Summary
+
+| File | Action | Description |
+|------|--------|-------------|
+| `rag_run.py` | Modify | Main migration changes |
+| `.env` | Keep | Already has required credentials |
+| `requirements.txt` | Create | Document new dependencies |
+| `chroma_db/` | Delete | No longer needed |
+
+### New Dependencies (requirements.txt)
+
+```txt
+upstash-vector>=0.3.0
+groq>=0.4.0
+python-dotenv>=1.0.0
+```
+
+### Complete Migrated Code Structure
+
+```python
+# rag_run.py - Migrated Version
+
+import os
+import json
+from dotenv import load_dotenv
+from upstash_vector import Index
+from groq import Groq
+
+# Load environment variables
+load_dotenv()
+
+# Constants
+JSON_FILE = "foods.json"
+TOP_K = 3
+
+# Initialize clients
+index = Index(
+    url=os.getenv("UPSTASH_VECTOR_REST_URL"),
+    token=os.getenv("UPSTASH_VECTOR_REST_TOKEN")
+)
+
+groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+
+# Load data
+with open(JSON_FILE, "r", encoding="utf-8") as f:
+    food_data = json.load(f)
+
+def index_documents(food_data):
+    """Index documents in Upstash Vector"""
+    vectors = []
+    for item in food_data:
+        enriched_text = item["text"]
+        if "region" in item:
+            enriched_text += f" This food is popular in {item['region']}."
+        if "type" in item:
+            enriched_text += f" It is a type of {item['type']}."
+        
+        vectors.append({
+            "id": item["id"],
+            "data": enriched_text,
+            "metadata": {
+                "text": item["text"],
+                "region": item.get("region", "Unknown"),
+                "type": item.get("type", "Unknown")
+            }
+        })
+    
+    # Batch upsert
+    index.upsert(vectors=vectors)
+    print(f"✅ Indexed {len(vectors)} documents")
+
+def rag_query(question):
+    """RAG query with Upstash Vector and Groq"""
+    
+    # Step 1: Query Upstash (auto-embeds question)
+    results = index.query(
+        data=question,
+        top_k=TOP_K,
+        include_metadata=True,
+        include_data=True
+    )
+    
+    # Step 2: Extract documents
+    top_docs = [r.metadata["text"] for r in results]
+    top_ids = [r.id for r in results]
+    
+    # Step 3: Display retrieved context
+    print("\n🧠 Retrieving relevant information...\n")
+    for i, (doc, doc_id) in enumerate(zip(top_docs, top_ids)):
+        print(f"🔹 Source {i + 1} (ID: {doc_id}):")
+        print(f"    \"{doc}\"\n")
+    
+    # Step 4: Build context
+    context = "\n".join(top_docs)
+    
+    # Step 5: Generate answer with Groq
+    completion = groq_client.chat.completions.create(
+        model="llama-3.1-8b-instant",
+        messages=[
+            {
+                "role": "system",
+                "content": "You are a helpful food expert. Answer questions based on the provided context."
+            },
+            {
+                "role": "user",
+                "content": f"Context:\n{context}\n\nQuestion: {question}\nAnswer:"
+            }
+        ],
+        temperature=0.7,
+        max_tokens=1024
+    )
+    
+    return completion.choices[0].message.content.strip()
+
+# Main execution
+if __name__ == "__main__":
+    # Index documents (run once)
+    print("📦 Indexing documents...")
+    index_documents(food_data)
+    
+    # Interactive loop
+    print("\n🧠 RAG is ready. Ask a question (type 'exit' to quit):\n")
+    while True:
+        question = input("You: ")
+        if question.lower() in ["exit", "quit"]:
+            print("👋 Goodbye!")
+            break
+        answer = rag_query(question)
+        print("🤖:", answer)
+```
+
+---
+
+## Error Handling Strategies
+
+### Upstash Vector Errors
+
+```python
+from upstash_vector import Index
+from upstash_vector.errors import UpstashError
+
+def safe_query(question):
+    try:
+        results = index.query(data=question, top_k=3)
+        return results
+    except UpstashError as e:
+        print(f"❌ Upstash Error: {e}")
+        return []
+    except ConnectionError:
+        print("❌ Network error connecting to Upstash")
+        return []
+    except Exception as e:
+        print(f"❌ Unexpected error: {e}")
+        return []
+```
+
+### Groq API Errors
+
+```python
+from groq import Groq, APIError, RateLimitError, AuthenticationError
+import time
+
+def safe_generate(prompt, context, max_retries=3):
+    for attempt in range(max_retries):
+        try:
+            completion = groq_client.chat.completions.create(
+                model="llama-3.1-8b-instant",
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=1024
+            )
+            return completion.choices[0].message.content
+        
+        except AuthenticationError:
+            print("❌ Invalid Groq API key")
+            return "Authentication error. Please check your API key."
+        
+        except RateLimitError as e:
+            if attempt < max_retries - 1:
+                wait_time = 2 ** attempt
+                print(f"⏳ Rate limited. Retrying in {wait_time}s...")
+                time.sleep(wait_time)
+            else:
+                return "Rate limit exceeded. Please try again later."
+        
+        except APIError as e:
+            print(f"❌ Groq API Error: {e}")
+            return f"API error: {str(e)}"
+        
+        except Exception as e:
+            print(f"❌ Unexpected error: {e}")
+            return "An unexpected error occurred."
+```
+
+### Comprehensive Error Wrapper
+
+```python
+def rag_query_safe(question):
+    """RAG query with comprehensive error handling"""
+    
+    # Validate input
+    if not question or len(question.strip()) < 3:
+        return "Please enter a valid question."
+    
+    # Query vector database
+    try:
+        results = index.query(data=question, top_k=3, include_metadata=True)
+        if not results:
+            return "No relevant documents found for your question."
+    except Exception as e:
+        return f"Error searching knowledge base: {str(e)}"
+    
+    # Generate response
+    context = "\n".join([r.metadata.get("text", "") for r in results])
+    return safe_generate(question, context)
+```
+
+---
+
