@@ -1,4 +1,4 @@
-# RAG System Dependencies
+# Updated - RAG System Dependencies
 # Migrated to cloud services (Upstash Vector + Groq)
 
 # Upstash Vector SDK - Cloud vector database with built-in embeddings
