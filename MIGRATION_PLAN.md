@@ -314,3 +314,105 @@ results = index.query(data=question, top_k=3)
 - ✅ **Same model quality** - Both use mxbai-embed-large architecture
 
 ---
+
+
+### Migration Steps for Vector Database
+
+#### Step 1: Install Upstash Vector SDK
+
+```bash
+pip install upstash-vector
+```
+
+#### Step 2: Remove ChromaDB Dependencies
+
+```python
+# REMOVE these lines:
+import chromadb
+chroma_client = chromadb.PersistentClient(path=CHROMA_DIR)
+collection = chroma_client.get_or_create_collection(name=COLLECTION_NAME)
+```
+
+#### Step 3: Update Upsert Logic
+
+```python
+# BEFORE (ChromaDB with manual embeddings):
+emb = get_embedding(enriched_text)
+collection.add(
+    documents=[item["text"]],
+    embeddings=[emb],
+    ids=[item["id"]]
+)
+
+# AFTER (Upstash with auto-embeddings):
+index.upsert(
+    vectors=[{
+        "id": item["id"],
+        "data": enriched_text,  # Raw text - Upstash handles embedding
+        "metadata": {
+            "text": item["text"],
+            "region": item.get("region", "Unknown"),
+            "type": item.get("type", "Unknown")
+        }
+    }]
+)
+```
+
+#### Step 4: Update Query Logic
+
+```python
+# BEFORE (ChromaDB):
+q_emb = get_embedding(question)
+results = collection.query(query_embeddings=[q_emb], n_results=3)
+top_docs = results['documents'][0]
+top_ids = results['ids'][0]
+
+# AFTER (Upstash):
+results = index.query(
+    data=question,  # Raw text - Upstash handles embedding
+    top_k=3,
+    include_metadata=True,
+    include_data=True
+)
+top_docs = [r.metadata["text"] for r in results]
+top_ids = [r.id for r in results]
+```
+
+### Data Migration Strategy
+
+Since we're moving from local to cloud storage, we need to re-index all documents:
+
+```python
+def migrate_data_to_upstash(food_data, index):
+    """Migrate all food data to Upstash Vector"""
+    vectors = []
+    
+    for item in food_data:
+        # Build enriched text (same as before)
+        enriched_text = item["text"]
+        if "region" in item:
+            enriched_text += f" This food is popular in {item['region']}."
+        if "type" in item:
+            enriched_text += f" It is a type of {item['type']}."
+        
+        vectors.append({
+            "id": item["id"],
+            "data": enriched_text,
+            "metadata": {
+                "text": item["text"],
+                "region": item.get("region", "Unknown"),
+                "type": item.get("type", "Unknown")
+            }
+        })
+    
+    # Batch upsert for efficiency (Upstash supports up to 1000 per batch)
+    batch_size = 100
+    for i in range(0, len(vectors), batch_size):
+        batch = vectors[i:i + batch_size]
+        index.upsert(vectors=batch)
+        print(f"✅ Uploaded batch {i//batch_size + 1}")
+    
+    print(f"🎉 Migration complete! {len(vectors)} documents indexed.")
+```
+
+---
