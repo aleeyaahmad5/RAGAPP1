@@ -1,15 +1,15 @@
 {
-  "test_date": "2025-12-10T01:32:45.967245",
+  "test_date": "2025-12-14T00:13:21.421319",
   "system": "Cloud RAG (Upstash Vector + Groq)",
   "total_queries": 15,
   "summary": {
     "total_queries": 15,
     "cloud_performance": {
-      "avg_retrieval_ms": 258.92,
-      "avg_generation_ms": 547.21,
-      "avg_total_ms": 806.12,
-      "min_total_ms": 524.8,
-      "max_total_ms": 1502.65
+      "avg_retrieval_ms": 309.65,
+      "avg_generation_ms": 902.53,
+      "avg_total_ms": 1212.18,
+      "min_total_ms": 689.8,
+      "max_total_ms": 3768.93
     },
     "local_baseline": {
       "avg_embedding_ms": 2192.06,
@@ -18,29 +18,29 @@
       "avg_total_ms": 23690.74
     },
     "improvement": {
-      "retrieval_percent": 88.2,
-      "generation_percent": 97.5,
-      "total_percent": 96.6
+      "retrieval_percent": 85.9,
+      "generation_percent": 95.8,
+      "total_percent": 94.9
     },
     "by_category": {
       "semantic_similarity": {
-        "avg_ms": 1073.08,
+        "avg_ms": 1415.57,
         "count": 3
       },
       "multi_criteria": {
-        "avg_ms": 836.34,
+        "avg_ms": 894.25,
         "count": 3
       },
       "nutritional": {
-        "avg_ms": 720.65,
+        "avg_ms": 759.23,
         "count": 3
       },
       "cultural_exploration": {
-        "avg_ms": 685.37,
+        "avg_ms": 800.04,
         "count": 3
       },
       "cooking_method": {
-        "avg_ms": 715.18,
+        "avg_ms": 2191.82,
         "count": 3
       }
     }
@@ -49,406 +49,406 @@
     {
       "query": "healthy Mediterranean options",
       "category": "semantic_similarity",
-      "answer": "Based on the provided context, some healthy Mediterranean options include:\n\n1. Greek Salad with Chickpeas: This salad combines nutrient-dense vegetables with plant-based protein from chickpeas and contributes to a balanced diet with vitamins, fiber, and calcium.\n\n2. Hummus: As a Middle Eastern dip or spread, hummus is made from chickpeas and offers a high amount of fiber and protein, promoting satiety and digestive health.\n\n3. Grilled Salmon with Quinoa: This combination of omega-3 rich fatty fish and a complete protein grain provides a balanced meal with approximately 35 grams of protein, healthy fats, and complex carbohydrates.\n\nThese options align with the Mediterranean diet's emphasis on whole grains, fruits, vegetables, and plant-based protein sources, while incorporating healthy fats like olive oil.",
+      "answer": "Based on the provided context, the healthy Mediterranean options are:\n\n1. **Mediterranean Grilled Fish with Herbs**: This dish is a heart-healthy dish that showcases the simple yet elegant cooking philosophy of Mediterranean cuisine. It features omega-3 rich fish, heart-healthy olive oil, and antioxidant-packed herbs, making it a nutritionally exceptional meal.\n\n2. **Greek Salad with Chickpeas**: Although not a traditional Mediterranean dish, this salad combines fresh vegetables with plant-based protein and cheese, which is a staple in Mediterranean cuisine, providing a nutrient-dense healthy option.\n\nThese options align with the Mediterranean diet, which has been extensively studied and proven to reduce cardiovascular disease risk by up to 30%.",
       "retrieved_docs": [
         [
+          "102",
+          0.8587829,
+          "Mediterranean Grilled Fish with Herbs is a heart-h"
+        ],
+        [
           "83",
-          0.8557532,
+          0.85576177,
           "Greek Salad with Chickpeas is a nutrient-dense hea"
         ],
         [
-          "66",
-          0.80225426,
-          "Hummus is a Middle Eastern dip or spread made from"
-        ],
-        [
-          "82",
-          0.8004161,
-          "Grilled Salmon with Quinoa is an excellent healthy"
+          "99",
+          0.81079423,
+          "Buddha Bowl is a nourishing modern health food phe"
         ]
       ],
       "timing": {
-        "retrieval_ms": 659.9,
-        "generation_ms": 842.75,
-        "total_ms": 1502.65
+        "retrieval_ms": 798.08,
+        "generation_ms": 787.53,
+        "total_ms": 1585.61
       }
     },
     {
       "query": "light and refreshing summer dishes",
       "category": "semantic_similarity",
-      "answer": "For light and refreshing summer dishes, I would recommend avoiding rich and heavy options like Paneer butter masala, which is a creamy tomato-based curry. \n\nConsidering the given context, a more suitable option for a light and refreshing summer dish would be a Tempura dish, but since it is deep-fried, it might not be the lightest option. \n\nHowever, if you're looking for a refreshing and light option, you could consider serving the seafood or vegetables that would typically be used in a Tempura dish but without the batter and deep-frying. This way, you can still enjoy the flavors of the dish while keeping it light and refreshing.\n\nAlternatively, you could also consider pairing a light and refreshing dish with the sour taste of a lemon, which could help to cut through the richness of other ingredients in a meal.",
+      "answer": "Based on the provided context, it seems that you're looking for light and refreshing summer dishes. While the context doesn't explicitly mention summer dishes, we can make an educated guess about what type of dishes might be suitable for the season.\n\nConsidering the context, I would recommend the Mediterranean Grilled Fish with Herbs as a light and refreshing summer dish. The combination of grilled fish, extra virgin olive oil, lemon juice, and aromatic herbs like oregano, thyme, and rosemary makes for a perfect summer meal. The dish is not only flavorful but also light and easy to digest, making it suitable for hot summer days.\n\nAdditionally, this dish aligns with the Mediterranean diet, which emphasizes whole, unprocessed foods and has been shown to reduce cardiovascular disease risk. So, it's a great option for a light and refreshing summer meal that's also good for you.",
       "retrieved_docs": [
         [
-          "63",
-          0.7895862,
-          "Tempura is a Japanese dish of seafood or vegetable"
+          "104",
+          0.79682064,
+          "Southern Mac and Cheese is a beloved American comf"
         ],
         [
-          "2",
-          0.7840941,
-          "A lemon is yellow and very sour."
+          "102",
+          0.7960149,
+          "Mediterranean Grilled Fish with Herbs is a heart-h"
         ],
         [
-          "7",
-          0.78326833,
-          "Paneer butter masala is a creamy tomato-based curr"
+          "93",
+          0.7948957,
+          "Moussaka is a quintessential Greek casserole that "
         ]
       ],
       "timing": {
-        "retrieval_ms": 247.07,
-        "generation_ms": 531.53,
-        "total_ms": 778.6
+        "retrieval_ms": 288.57,
+        "generation_ms": 1555.53,
+        "total_ms": 1844.1
       }
     },
     {
       "query": "warm comforting winter meals",
       "category": "semantic_similarity",
-      "answer": "Based on the context provided, I would recommend the following warm and comforting winter meals:\n\n1. **Paya Gosht**: This traditional Lahore delicacy is a perfect fit for winter. The dish is slow-cooked overnight with animal trotters and meat, resulting in a rich, gelatinous, and tender texture that absorbs all the flavors from the spice blend. The warming spices and rich gravy make it an ideal comfort food for the cold winter months.\n\n2. **Coq au Vin**: This classic French braised chicken dish is a hearty and comforting meal that's perfect for winter. The slow-cooked chicken, tender and infused with the flavors of red wine, beef broth, and aromatic herbs, will warm your belly and your soul.\n\n3. **Haleem**: Another traditional dish popular during Ramadan in Lahore, Haleem is a slow-cooked meat and lentil stew that's perfect for cold winter days. The rich, thick consistency and the flavors of aromatic spices like cinnamon, cardamom, and cumin make it a comforting and satisfying meal.\n\nThese three dishes are perfect examples of warm and comforting winter meals that will help you navigate the chilly months with a full and happy belly.",
+      "answer": "Based on the provided context, the following are warm comforting winter meals:\n\n1. **Southern Mac and Cheese**: A rich, creamy, soul-satisfying dish featuring a homemade cheese sauce made from a butter-flour roux, whole milk, and sharp cheddar cheese, mixed with pasta, topped with more cheese and buttered breadcrumbs, then baked until golden and bubbly.\n\n2. **Chicken Pot Pie**: The ultimate American comfort food, featuring tender chunks of chicken and mixed vegetables swimming in a rich, creamy sauce, all encased in a flaky, golden pastry crust. This hearty dish is perfect for a warm and comforting winter meal.\n\nThese meals are ideal for cold winter days as they offer a sense of warmth and comfort through their rich, creamy sauces and satisfying, filling ingredients.",
       "retrieved_docs": [
         [
-          "79",
-          0.775167,
-          "Paya Gosht is a traditional Lahore delicacy made f"
+          "104",
+          0.7934495,
+          "Southern Mac and Cheese is a beloved American comf"
         ],
         [
-          "88",
-          0.77304804,
-          "Coq au Vin is a classic French braised chicken dis"
+          "101",
+          0.7915937,
+          "Overnight Oats with Chia Seeds is a convenient, no"
         ],
         [
-          "76",
-          0.7730117,
-          "Haleem is a slow-cooked meat and lentil stew popul"
+          "106",
+          0.7880167,
+          "Chicken Pot Pie is the ultimate American comfort f"
         ]
       ],
       "timing": {
-        "retrieval_ms": 226.5,
-        "generation_ms": 711.48,
-        "total_ms": 937.98
+        "retrieval_ms": 284.21,
+        "generation_ms": 532.8,
+        "total_ms": 817.01
       }
     },
     {
       "query": "spicy vegetarian Asian dishes",
       "category": "multi_criteria",
-      "answer": "Based on the given context, I can suggest some spicy vegetarian Asian dishes that can be made by adapting the techniques and ingredients used in Laksa, Tom Yum, and Rendang. Here are a few options:\n\n1. **Vegetarian Laksa**: Replace the shrimp paste with a vegetarian alternative, such as tempeh or tofu, and add more vegetables like bok choy or bean sprouts to create a flavorful and spicy noodle soup.\n2. **Tom Yum Tofu**: Replace the shrimp with extra-firm tofu and add more lemongrass, lime juice, and chili peppers to create a hot and sour Thai soup.\n3. **Vegetarian Rendang**: Use plant-based protein sources like tofu, tempeh, or seitan, and add more vegetables like potatoes, carrots, or zucchini to create a spicy and flavorful dish.\n4. **Spicy Vegan Noodle Soup**: Combine elements from Laksa and Tom Yum to create a unique noodle soup with a rich coconut broth, aromatic spices, and a variety of vegetables like mushrooms, bok choy, and bean sprouts.\n5. **Chili-Glazed Tofu with Coconut Rice**: Inspired by the spicy flavors of Rendang, this dish features crispy tofu glazed with a mixture of coconut milk, chili peppers, and spices, served with fluffy coconut rice.\n\nThese ideas are just a starting point, and you can experiment with different combinations of ingredients and spices to create your own unique spicy vegetarian Asian dishes.",
+      "answer": "Considering the context provided, there isn't a specific mention of spicy vegetarian Asian dishes. However, based on the information given, we can infer some potential options.\n\nFrom the description of Laksa, it's clear that the dish often includes shrimp paste, which is not vegetarian. However, if you were to modify the Laksa recipe to exclude the shrimp paste, you could create a spicy, coconut-based broth that would be suitable for a vegetarian version.\n\nMassaman Curry, on the other hand, can be adapted to be vegetarian by replacing the beef or chicken with plant-based alternatives, such as tofu or jackfruit. The original recipe features warming spices commonly found in Middle Eastern cuisine, which would still provide a sweet, savory, and subtly spiced flavor profile.\n\nAs for Japanese Beef Curry Rice, it's not primarily a spicy dish, but you could create a vegetarian version by substituting the beef with vegetables like portobello mushrooms or eggplant. While the dish is known for its mild, sweet flavor, you could add some heat by incorporating red pepper flakes or sriracha into the curry sauce.\n\nSome other spicy vegetarian Asian dishes that come to mind, although not mentioned in the provided context, include:\n\n- Vegetable Pho (a Vietnamese noodle soup with a spicy broth made from chilies, ginger, and star anise)\n- Szechuan Kung Pao Tofu (a Chinese stir-fry with a spicy sauce made from Szechuan peppercorns, chilies, and soy sauce)\n- Thai Red Curry with Vegetables (a coconut-based curry with a spicy paste made from red chilies, lemongrass, and galangal)\n\nThese are just a few examples of spicy vegetarian Asian dishes. There are countless variations and regional specialties to explore, and the best option would depend on your personal taste preferences and specific dietary needs.",
       "retrieved_docs": [
         [
+          "105",
+          0.8173363,
+          "Japanese Beef Curry Rice, known as Kare Raisu, is "
+        ],
+        [
+          "92",
+          0.81673056,
+          "Massaman Curry is a rich, mildly spiced Thai curry"
+        ],
+        [
           "90",
-          0.8124751,
+          0.8125043,
           "Laksa is a beloved Malaysian noodle soup combining"
-        ],
-        [
-          "26",
-          0.80581975,
-          "Tom Yum is a hot and sour Thai soup made with shri"
-        ],
-        [
-          "29",
-          0.8023262,
-          "Rendang is a spicy meat dish slow-cooked in coconu"
         ]
       ],
       "timing": {
-        "retrieval_ms": 224.97,
-        "generation_ms": 751.65,
-        "total_ms": 976.62
+        "retrieval_ms": 276.48,
+        "generation_ms": 902.99,
+        "total_ms": 1179.47
       }
     },
     {
       "query": "quick easy breakfast options",
       "category": "multi_criteria",
-      "answer": "Based on the context provided, the quick and easy breakfast options would be:\n\n1. Keema Paratha - This traditional Lahore breakfast dish is quick to prepare and deeply satisfying. It's a staple breakfast food in Lahore households and can be easily cooked on a griddle.\n2. Masala dosa (without the dosa preparation time) - While the fermentation process for masala dosa can take time, the actual preparation of the spicy mashed potatoes filling and assembling the dosa can be relatively quick.\n\nHowever, if we consider a comparison between the options, Keema Paratha is likely to be a quicker and more straightforward option, as it involves just filling a flatbread with spiced ground meat and cooking it on a griddle.",
+      "answer": "Based on the provided context, quick and easy breakfast options include:\n\n1. Overnight Oats with Chia Seeds: This no-cook breakfast is meal-prep friendly and requires minimal effort, as it involves simply combining ingredients in a jar and refrigerating overnight.\n\n2. Shakshuka: Although it involves a bit of cooking, Shakshuka is a one-pan wonder that can be prepared quickly, making it a great option for busy mornings.\n\n3. Keema Paratha: This traditional Lahore breakfast dish is quick to prepare, involving rolling the dough with the seasoned meat filling inside and cooking it on a griddle until golden and crispy.\n\nThese options are all convenient and can be prepared in no time, making them ideal for busy mornings.",
       "retrieved_docs": [
+        [
+          "101",
+          0.842764,
+          "Overnight Oats with Chia Seeds is a convenient, no"
+        ],
+        [
+          "94",
+          0.79779494,
+          "Shakshuka is a vibrant North African and Middle Ea"
+        ],
         [
           "80",
           0.7893052,
           "Keema Paratha is a traditional Lahore breakfast di"
-        ],
-        [
-          "89",
-          0.7773447,
-          "Paella is a Spanish rice dish prepared in a wide, "
-        ],
-        [
-          "8",
-          0.7762666,
-          "Masala dosa is a thin, crispy fermented crepe fill"
         ]
       ],
       "timing": {
-        "retrieval_ms": 267.64,
-        "generation_ms": 478.63,
-        "total_ms": 746.26
+        "retrieval_ms": 275.42,
+        "generation_ms": 480.85,
+        "total_ms": 756.27
       }
     },
     {
       "query": "creamy pasta dishes from Italy",
       "category": "multi_criteria",
-      "answer": "Based on the context provided, two creamy pasta dishes from Italy are not mentioned directly, however, based on general knowledge of Italian cuisine, the answer would include:\n\n1. Risotto - An Italian rice dish that can be made with a variety of ingredients and is known for its creamy texture due to the starch released from the rice during cooking.\n\nHowever, if we consider pasta dishes specifically, there are several creamy options from Italy. Some of these include:\n\n1. Fettuccine Alfredo - A classic Italian pasta dish made with fettuccine noodles, Parmesan cheese, and butter.\n2. Carbonara - A rich and creamy pasta dish made with spaghetti, eggs, bacon or pancetta, and Parmesan cheese.\n3. Pappardelle alla Boscaiola - A creamy mushroom pasta dish made with pappardelle noodles, mushrooms, and a rich sauce.\n\nThese are just a few examples, and there are many more creamy pasta dishes from Italy.",
+      "answer": "Based on the provided context, I can identify two creamy pasta dishes from Italy:\n\n1. Risotto: This Italian rice dish is prepared with Arborio or Carnaroli rice and is characterized by its creamy texture, achieved through the gradual addition of warm broth and constant stirring, which releases starch from the rice.\n\nNote: Although risotto is technically a rice dish, it can be paired with pasta or other ingredients, but the primary ingredient is rice, not pasta.\n\nThere is no other creamy pasta dish mentioned in the context.",
       "retrieved_docs": [
         [
           "86",
-          0.82142264,
+          0.8213967,
           "Risotto is an Italian rice dish prepared through a"
         ],
         [
-          "7",
-          0.78220046,
-          "Paneer butter masala is a creamy tomato-based curr"
+          "104",
+          0.7922143,
+          "Southern Mac and Cheese is a beloved American comf"
         ],
         [
-          "90",
-          0.7705369,
-          "Laksa is a beloved Malaysian noodle soup combining"
+          "7",
+          0.78222084,
+          "Paneer butter masala is a creamy tomato-based curr"
         ]
       ],
       "timing": {
-        "retrieval_ms": 223.89,
-        "generation_ms": 562.25,
-        "total_ms": 786.14
+        "retrieval_ms": 278.96,
+        "generation_ms": 468.06,
+        "total_ms": 747.02
       }
     },
     {
       "query": "high-protein low-carb foods",
       "category": "nutritional",
-      "answer": "Based on the provided context, the high-protein low-carb foods mentioned are:\n\n1. Grilled Chicken Breast (31 grams of protein per 100g serving, with minimal fat and low carbohydrate content)\n\nAlthough chicken breast is not explicitly labeled as low-carb, it is a lean protein source with minimal fat and can be considered low-carb compared to other protein sources.\n\nNote: A more accurate high-protein low-carb food might be salmon, but its omega-3 content is not directly related to its carb content. A more suitable option is not explicitly mentioned in the provided context.",
+      "answer": "Based on the provided context, high-protein low-carb foods can be found in the following dishes:\n\n1. Grilled Chicken Breast: As mentioned, chicken breast contains approximately 31 grams of protein per 100g serving with minimal fat, making it ideal for fitness-conscious individuals.\n\n2. Grilled Salmon: Grilled salmon provides approximately 25 grams of high-quality protein per 100g serving, with minimal carbohydrates.\n\nThese two options are high in protein and relatively low in carbohydrates, making them suitable for individuals looking to follow a high-protein, low-carb diet.",
       "retrieved_docs": [
         [
           "85",
-          0.8316612,
+          0.8316475,
           "Grilled Chicken Breast with Sweet Potato is a lean"
         ],
         [
           "83",
-          0.82877076,
+          0.8287763,
           "Greek Salad with Chickpeas is a nutrient-dense hea"
         ],
         [
           "82",
-          0.8239995,
+          0.8240421,
           "Grilled Salmon with Quinoa is an excellent healthy"
         ]
       ],
       "timing": {
-        "retrieval_ms": 225.43,
-        "generation_ms": 479.54,
-        "total_ms": 704.97
+        "retrieval_ms": 261.58,
+        "generation_ms": 428.21,
+        "total_ms": 689.8
       }
     },
     {
       "query": "foods rich in vitamins and antioxidants",
       "category": "nutritional",
-      "answer": "Based on the provided context, the following foods are rich in vitamins and antioxidants:\n\n1. Broccoli - rich in vitamin C (approximately 89mg per cup), folate, and cancer-fighting sulforaphane compounds.\n2. Spinach - rich in vitamins A, C, and K, as well as iron.\n3. Bell peppers and tomatoes - contribute to vitamin C content in the Greek Salad with Chickpeas.\n4. Lettuce (in Greek Salad with Chickpeas) - provides folate and other essential vitamins.\n\nThese foods are packed with essential vitamins, minerals, and antioxidants, making them an excellent choice for a healthy diet.",
+      "answer": "Based on the provided context, the foods rich in vitamins and antioxidants are:\n\n- Broccoli: rich in vitamin C (approximately 89mg per cup) and cancer-fighting sulforaphane compounds.\n- Spinach: rich in vitamins A, C, and K, especially vitamin C which enhances iron absorption.\n- Lettuce: a source of folate (a B vitamin).\n- Tomatoes and bell peppers: rich in vitamin C.\n- Broccoli and spinach: contain antioxidants like sulforaphane and vitamins which can be considered as antioxidants.\n\nThese foods are known for their high nutritional value and health benefits, making them an essential part of a balanced diet.",
       "retrieved_docs": [
         [
           "84",
-          0.83164763,
+          0.8316778,
           "Steamed Broccoli with Brown Rice is a simple, nutr"
         ],
         [
           "83",
-          0.8312765,
+          0.8312989,
           "Greek Salad with Chickpeas is a nutrient-dense hea"
         ],
         [
           "81",
-          0.8302884,
+          0.8303119,
           "Spinach and Lentil Soup is a highly nutritious hea"
         ]
       ],
       "timing": {
-        "retrieval_ms": 225.07,
-        "generation_ms": 467.39,
-        "total_ms": 692.46
+        "retrieval_ms": 249.25,
+        "generation_ms": 467.53,
+        "total_ms": 716.78
       }
     },
     {
       "query": "heart-healthy meal options",
       "category": "nutritional",
-      "answer": "Based on the provided context, the heart-healthy meal options are:\n\n1. Grilled Salmon with Quinoa: This meal provides approximately 25 grams of high-quality protein and 2.3 grams of omega-3 fatty acids per 100g serving, which support cardiovascular health.\n\nThe omega-3 fatty acids found in salmon are particularly beneficial for heart health as they help lower triglycerides, reduce blood pressure, and prevent blood clots.\n\n2. Greek Salad with Chickpeas: While not as directly related to omega-3 fatty acids, this salad has several heart-healthy components. The potassium content from vegetables like tomatoes and peppers can help lower blood pressure, while the fiber from chickpeas can reduce cholesterol levels and support healthy digestion.\n\nHowever, it's essential to note that the heart-healthy benefits of the Greek Salad with Chickpeas are more indirect compared to the Grilled Salmon with Quinoa.",
+      "answer": "Based on the provided context, the following meal options are heart-healthy:\n\n1. Grilled Salmon with Quinoa: This meal combines omega-3 rich fatty fish (salmon) with a complete protein grain (quinoa), providing approximately 35 grams of protein, healthy fats, and complex carbohydrates. The omega-3 fatty acids in salmon support cardiovascular health.\n\n2. Greek Salad with Chickpeas: This nutrient-dense salad includes various vitamins and minerals, along with chickpeas that contribute 15 grams of protein and 12 grams of fiber per cooked cup. The fiber and protein in chickpeas promote satiety and digestive health, which can help maintain a healthy heart.\n\nThese meals are heart-healthy due to their high protein content, omega-3 fatty acids, and fiber, which can help lower cholesterol levels and blood pressure.",
       "retrieved_docs": [
         [
           "83",
-          0.8273486,
+          0.82735384,
           "Greek Salad with Chickpeas is a nutrient-dense hea"
         ],
         [
-          "82",
-          0.81795305,
-          "Grilled Salmon with Quinoa is an excellent healthy"
+          "103",
+          0.81974906,
+          "Cauliflower Rice Stir-Fry is a low-carbohydrate al"
         ],
         [
-          "85",
-          0.8155003,
-          "Grilled Chicken Breast with Sweet Potato is a lean"
+          "82",
+          0.81797886,
+          "Grilled Salmon with Quinoa is an excellent healthy"
         ]
       ],
       "timing": {
-        "retrieval_ms": 226.1,
-        "generation_ms": 538.42,
-        "total_ms": 764.51
+        "retrieval_ms": 291.95,
+        "generation_ms": 579.17,
+        "total_ms": 871.12
       }
     },
     {
       "query": "traditional comfort foods",
       "category": "cultural_exploration",
-      "answer": "Based on the provided context, traditional comfort foods from Lahore would be:\n\n1. Paya Gosht: This dish is particularly popular during winter months and is often consumed at dawn during Ramadan, indicating its significance as a comfort food for the people of Lahore.\n\n2. Keema Paratha: As a staple breakfast food in Lahore households, Keema Paratha is a quintessential comfort food that is quick to prepare yet deeply satisfying, often served with accompaniments that add to its comforting nature.\n\n3. Rendang is not from Lahore, but it could also serve as a comfort food, however based on the provided context the information about its origin is from Indonesia, not Lahore.",
+      "answer": "Based on the provided context, the traditional comfort foods mentioned are:\n\n1. Japanese Beef Curry Rice (Kare Raisu)\n2. Southern Mac and Cheese\n3. Chicken Pot Pie\n\nThese dishes are described as beloved comfort foods that have been passed down through generations and are often associated with feelings of warmth, love, and nostalgia.",
       "retrieved_docs": [
         [
-          "29",
-          0.81451607,
-          "Rendang is a spicy meat dish slow-cooked in coconu"
+          "105",
+          0.8341658,
+          "Japanese Beef Curry Rice, known as Kare Raisu, is "
         ],
         [
-          "79",
-          0.8141217,
-          "Paya Gosht is a traditional Lahore delicacy made f"
+          "104",
+          0.8331251,
+          "Southern Mac and Cheese is a beloved American comf"
         ],
         [
-          "80",
-          0.81254065,
-          "Keema Paratha is a traditional Lahore breakfast di"
+          "106",
+          0.82538414,
+          "Chicken Pot Pie is the ultimate American comfort f"
         ]
       ],
       "timing": {
-        "retrieval_ms": 223.21,
-        "generation_ms": 454.0,
-        "total_ms": 677.2
+        "retrieval_ms": 265.98,
+        "generation_ms": 710.95,
+        "total_ms": 976.93
       }
     },
     {
       "query": "authentic street food dishes",
       "category": "cultural_exploration",
-      "answer": "Based on the provided context, the authentic street food dishes mentioned are:\n\n1. Seekh Kebab (a popular Lahore appetizer)\n2. Tteokbokki (a popular Korean street food)\n3. Karahi Gosht (a vibrant, aromatic meat curry traditionally cooked in a karahi pan, representing authentic Lahore street food culture)",
+      "answer": "Based on the provided context, the three authentic street food dishes mentioned are:\n\n1. Elote (Mexico)\n2. Seekh Kebab (Lahore, Pakistan)\n3. Tteokbokki (Korea)\n\nThese dishes are described as quintessential or popular street foods in their respective countries, showcasing the unique flavors and textures of each culture.",
       "retrieved_docs": [
         [
+          "109",
+          0.8346013,
+          "Elote is the quintessential Mexican street food—gr"
+        ],
+        [
           "78",
-          0.8299818,
+          0.82996273,
           "Seekh Kebab is a popular Lahore appetizer consisti"
         ],
         [
           "43",
-          0.82948816,
+          0.8294382,
           "Tteokbokki is a popular Korean street food made of"
-        ],
-        [
-          "77",
-          0.82735074,
-          "Karahi Gosht is a vibrant, aromatic meat curry tra"
         ]
       ],
       "timing": {
-        "retrieval_ms": 224.28,
-        "generation_ms": 300.51,
-        "total_ms": 524.8
+        "retrieval_ms": 283.96,
+        "generation_ms": 427.01,
+        "total_ms": 710.97
       }
     },
     {
       "query": "festive celebration meals",
       "category": "cultural_exploration",
-      "answer": "Based on the provided context, festive celebration meals can be associated with the following dishes:\n\n1. Paella (Spanish): It's a traditional Spanish dish often served during festive celebrations, especially during outdoor gatherings and special occasions.\n2. Haleem (South Asian): This slow-cooked stew is specifically popular during Ramadan, a holy month of fasting for Muslims. It's a traditional dish served during festive celebrations and gatherings during this time.\n3. Nasi Lemak (Malaysian): Although it's not explicitly stated as a festive dish, Nasi Lemak is Malaysia's national dish and might be served during festive celebrations and special occasions in Malaysia.\n\nThese dishes are often associated with traditional and cultural celebrations, making them suitable for festive meals.",
+      "answer": "Based on the provided context, it appears that all three dishes (Nasi lemak, Paella, and Haleem) are associated with festive celebrations.\n\n- Nasi lemak is Malaysia's national dish, implying its significance in the country's cultural celebrations.\n- Paella is a traditional Spanish dish often served during festive occasions and gatherings.\n- Haleem is a popular dish during Ramadan in Lahore, a significant period in the Islamic calendar for fasting and celebration.\n\nTherefore, these dishes are often part of festive celebration meals in their respective cultures.",
       "retrieved_docs": [
         [
           "30",
-          0.79531205,
+          0.7953211,
           "Nasi lemak is Malaysia's national dish consisting "
         ],
         [
           "89",
-          0.7950741,
+          0.79506195,
           "Paella is a Spanish rice dish prepared in a wide, "
         ],
         [
           "76",
-          0.7921281,
+          0.7920918,
           "Haleem is a slow-cooked meat and lentil stew popul"
         ]
       ],
       "timing": {
-        "retrieval_ms": 226.94,
-        "generation_ms": 627.18,
-        "total_ms": 854.12
+        "retrieval_ms": 283.95,
+        "generation_ms": 428.27,
+        "total_ms": 712.22
       }
     },
     {
       "query": "dishes that can be grilled",
       "category": "cooking_method",
-      "answer": "Based on the provided context, the dish that can be grilled is Seekh Kebab. It is described as being \"molded onto long metal skewers and grilled over charcoal\" which gives it a smoky and charred exterior while retaining a juicy and flavorful interior.",
+      "answer": "Based on the given context, the following dishes can be grilled:\n\n1. Mediterranean Grilled Fish with Herbs (the fish is marinated and then grilled to perfection).\n2. Seekh Kebab (the spiced ground meat is molded onto skewers and grilled over charcoal).",
       "retrieved_docs": [
         [
+          "102",
+          0.8397578,
+          "Mediterranean Grilled Fish with Herbs is a heart-h"
+        ],
+        [
           "78",
-          0.83684003,
+          0.8368088,
           "Seekh Kebab is a popular Lahore appetizer consisti"
         ],
         [
-          "88",
-          0.81046116,
-          "Coq au Vin is a classic French braised chicken dis"
-        ],
-        [
-          "89",
-          0.80986345,
-          "Paella is a Spanish rice dish prepared in a wide, "
+          "97",
+          0.8200477,
+          "Okonomiyaki is a savory Japanese pancake whose nam"
         ]
       ],
       "timing": {
-        "retrieval_ms": 225.11,
-        "generation_ms": 310.2,
-        "total_ms": 535.31
+        "retrieval_ms": 261.97,
+        "generation_ms": 449.49,
+        "total_ms": 711.46
       }
     },
     {
       "query": "slow-cooked tender meals",
       "category": "cooking_method",
-      "answer": "Based on the provided context, slow-cooked tender meals include:\n\n1. Haleem (slow-cooked meat and lentil stew)\n2. Paella (Spanish rice dish)\n   - Paella is not a slow-cooked tender meal in the traditional sense, but it does involve a long simmering time to form the crust called socarrat.\n\nHowever, considering the question's focus on 'slow-cooked tender meals,' Haleem is a more prominent example of a dish that perfectly matches the description.\n\n3. Risotto (Italian rice dish) - While risotto does not have an extremely long cooking time compared to Haleem, it is a slow-cooked dish, but not traditionally slow-cooked like Haleem.",
+      "answer": "Based on the provided context, slow-cooked tender meals include:\n\n1. Haleem (a slow-cooked meat and lentil stew popular during Ramadan in Lahore, where beef or lamb is simmered with split peas, lentils, and aromatic spices for several hours until the meat becomes extremely tender).\n2. Chicken Pot Pie (while not exclusively slow-cooked, the filling combines chicken with classic vegetables in a velvety sauce, and the pie is baked until the filling bubbles and the crust turns perfectly golden, implying that the filling is cooked for a considerable amount of time).\n3. Southern Mac and Cheese (the pasta is mixed with the velvety cheese sauce, then baked until golden and bubbly, indicating that the dish is cooked for a relatively long time to achieve the perfect creaminess).\n\nHowever, Haleem and Chicken Pot Pie are more distinct examples of slow-cooked tender meals compared to Southern Mac and Cheese, which, while baked, is not necessarily slow-cooked.",
       "retrieved_docs": [
         [
+          "106",
+          0.80309373,
+          "Chicken Pot Pie is the ultimate American comfort f"
+        ],
+        [
           "76",
-          0.8021211,
+          0.8021024,
           "Haleem is a slow-cooked meat and lentil stew popul"
         ],
         [
-          "89",
-          0.800622,
-          "Paella is a Spanish rice dish prepared in a wide, "
-        ],
-        [
-          "86",
-          0.798535,
-          "Risotto is an Italian rice dish prepared through a"
+          "104",
+          0.80209404,
+          "Southern Mac and Cheese is a beloved American comf"
         ]
       ],
       "timing": {
-        "retrieval_ms": 228.37,
-        "generation_ms": 566.21,
-        "total_ms": 794.59
+        "retrieval_ms": 259.8,
+        "generation_ms": 1835.28,
+        "total_ms": 2095.08
       }
     },
     {
       "query": "fresh raw preparations",
       "category": "cooking_method",
-      "answer": "Based on the provided context, it seems like you're looking for information about raw or fresh preparations related to the mentioned dishes. However, since 'Haleem' is a slow-cooked dish, it's unlikely to have a fresh raw preparation. But here are some options from the other mentioned dishes:\n\nFor Laksa, a fresh raw preparation might be the raw ingredients like vegetables, such as bean sprouts, bok choy, or cucumbers, that can be added to the noodle soup at the end of cooking. \n\nFor Hangi, since it's a traditional Māori method of cooking, I couldn't find much information on fresh raw preparations directly associated with it. However, some Māori dishes might include raw ingredients like raw fish or raw vegetables.\n\nFor the context as a whole, you might also consider naan bread, which is typically served fresh and raw.",
+      "answer": "Based on the provided context, the fresh raw preparations are those of: \n\n1. Shallots\n2. Garlic\n3. Galangal \n4. Chilies \n5. Fresh naan bread (served with Haleem)\n6. Sliced onions (served with Haleem)\n7. Lime juice (served with Haleem) and \n8. Fresh coconut milk.",
       "retrieved_docs": [
         [
           "90",
-          0.7912252,
+          0.79126775,
           "Laksa is a beloved Malaysian noodle soup combining"
         ],
         [
           "53",
-          0.790081,
+          0.7900746,
           "Hangi is a traditional Māori method of cooking mea"
         ],
         [
           "76",
-          0.78961134,
+          0.78960156,
           "Haleem is a slow-cooked meat and lentil stew popul"
         ]
       ],
       "timing": {
-        "retrieval_ms": 229.25,
-        "generation_ms": 586.39,
-        "total_ms": 815.64
+        "retrieval_ms": 284.66,
+        "generation_ms": 3484.27,
+        "total_ms": 3768.93
       }
     }
   ]

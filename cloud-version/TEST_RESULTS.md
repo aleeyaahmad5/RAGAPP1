@@ -1,7 +1,7 @@
 # RAG System Test Results
 
 ## Test Overview
-- **Test Date:** 2025-12-10 01:32:45
+- **Test Date:** 2025-12-14 00:13:21
 - **System:** Cloud RAG (Upstash Vector + Groq)
 - **Total Queries Tested:** 15
 
@@ -11,20 +11,20 @@
 
 | Metric | Cloud (Upstash + Groq) | Local (ChromaDB + Ollama) | Improvement |
 |--------|------------------------|---------------------------|-------------|
-| Embedding + Retrieval | 258.92ms | 2196.10ms | **+88.2%** |
-| LLM Generation | 547.21ms | 21493.33ms | **+97.5%** |
-| **Total Response** | **806.12ms** | **23690.74ms** | **+96.6%** |
+| Embedding + Retrieval | 309.65ms | 2196.10ms | **+85.9%** |
+| LLM Generation | 902.53ms | 21493.33ms | **+95.8%** |
+| **Total Response** | **1212.18ms** | **23690.74ms** | **+94.9%** |
 
 ### Speed Multiplier
-- **Cloud is 29.4x faster** than local system!
+- **Cloud is 19.5x faster** than local system!
 
 ### Cloud Performance Range
-- ⚡ Fastest: 524.8ms
-- 🐢 Slowest: 1502.65ms
+- ⚡ Fastest: 689.8ms
+- 🐢 Slowest: 3768.93ms
 
 ---
 
-## Local Baseline Details (Measured 2025-12-10)
+## Local Baseline Details (Measured 2025-12-14)
 
 | Component | Technology | Avg Time |
 |-----------|------------|----------|
@@ -38,11 +38,11 @@
 
 | Category | Avg Response Time | Queries |
 |----------|------------------|---------|
-| Semantic Similarity | 1073.08ms | 3 |
-| Multi Criteria | 836.34ms | 3 |
-| Nutritional | 720.65ms | 3 |
-| Cultural Exploration | 685.37ms | 3 |
-| Cooking Method | 715.18ms | 3 |
+| Semantic Similarity | 1415.57ms | 3 |
+| Multi Criteria | 894.25ms | 3 |
+| Nutritional | 759.23ms | 3 |
+| Cultural Exploration | 800.04ms | 3 |
+| Cooking Method | 2191.82ms | 3 |
 
 ---
 
@@ -51,185 +51,131 @@
 ### Semantic Similarity
 
 **Query 1:** "healthy Mediterranean options"
-- ⏱️ Response Time: 1502.65ms
+- ⏱️ Response Time: 1585.61ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the provided context, some healthy Mediterranean options include:
+- 💬 Answer Preview: Based on the provided context, the healthy Mediterranean options are:
 
-1. Greek Salad with Chickpeas: This salad combines nutrient-dense vegetables with plant-based protein from chickpeas and con...
+1. **Mediterranean Grilled Fish with Herbs**: This dish is a heart-healthy dish that showcases the simple yet elegant cooking phi...
 
 **Query 2:** "light and refreshing summer dishes"
-- ⏱️ Response Time: 778.6ms
+- ⏱️ Response Time: 1844.1ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: For light and refreshing summer dishes, I would recommend avoiding rich and heavy options like Paneer butter masala, which is a creamy tomato-based curry. 
-
-Considering the given context, a more suita...
+- 💬 Answer Preview: Based on the provided context, it seems that you're looking for light and refreshing summer dishes. While the context doesn't explicitly mention summer dishes, we can make an educated guess about what...
 
 **Query 3:** "warm comforting winter meals"
-- ⏱️ Response Time: 937.98ms
+- ⏱️ Response Time: 817.01ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the context provided, I would recommend the following warm and comforting winter meals:
+- 💬 Answer Preview: Based on the provided context, the following are warm comforting winter meals:
 
-1. **Paya Gosht**: This traditional Lahore delicacy is a perfect fit for winter. The dish is slow-cook...
+1. **Southern Mac and Cheese**: A rich, creamy, soul-satisfying dish featuring a homemade cheese sauce made from a butte...
 
 ### Multi Criteria
 
 **Query 1:** "spicy vegetarian Asian dishes"
-- ⏱️ Response Time: 976.62ms
+- ⏱️ Response Time: 1179.47ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the given context, I can suggest some spicy vegetarian Asian dishes that can be made by adapting the techniques and ingredients used in Laksa, Tom Yum, and Rendang. Here are a few options:
+- 💬 Answer Preview: Considering the context provided, there isn't a specific mention of spicy vegetarian Asian dishes. However, based on the information given, we can infer some potential options.
 
-1...
+From the description o...
 
 **Query 2:** "quick easy breakfast options"
-- ⏱️ Response Time: 746.26ms
+- ⏱️ Response Time: 756.27ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the context provided, the quick and easy breakfast options would be:
+- 💬 Answer Preview: Based on the provided context, quick and easy breakfast options include:
 
-1. Keema Paratha - This traditional Lahore breakfast dish is quick to prepare and deeply satisfying. It's a staple breakf...
+1. Overnight Oats with Chia Seeds: This no-cook breakfast is meal-prep friendly and requires minimal effort, as it involves si...
 
 **Query 3:** "creamy pasta dishes from Italy"
-- ⏱️ Response Time: 786.14ms
+- ⏱️ Response Time: 747.02ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the context provided, two creamy pasta dishes from Italy are not mentioned directly, however, based on general knowledge of Italian cuisine, the answer would include:
+- 💬 Answer Preview: Based on the provided context, I can identify two creamy pasta dishes from Italy:
 
-1. Risotto - An Italian...
+1. Risotto: This Italian rice dish is prepared with Arborio or Carnaroli rice and is characterized by its creamy text...
 
 ### Nutritional
 
 **Query 1:** "high-protein low-carb foods"
-- ⏱️ Response Time: 704.97ms
+- ⏱️ Response Time: 689.8ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the provided context, the high-protein low-carb foods mentioned are:
+- 💬 Answer Preview: Based on the provided context, high-protein low-carb foods can be found in the following dishes:
 
-1. Grilled Chicken Breast (31 grams of protein per 100g serving, with minimal fat and low carbohydrate content)
-
-Although...
+1. Grilled Chicken Breast: As mentioned, chicken breast contains approximately 31 grams of protein per...
 
 **Query 2:** "foods rich in vitamins and antioxidants"
-- ⏱️ Response Time: 692.46ms
+- ⏱️ Response Time: 716.78ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the provided context, the following foods are rich in vitamins and antioxidants:
+- 💬 Answer Preview: Based on the provided context, the foods rich in vitamins and antioxidants are:
 
-1. Broccoli - rich in vitamin C (approximately 89mg per cup), folate, and cancer-fighting sulforaphane compou...
+- Broccoli: rich in vitamin C (approximately 89mg per cup) and cancer-fighting sulforaphane compounds.
+- Spinach: rich ...
 
 **Query 3:** "heart-healthy meal options"
-- ⏱️ Response Time: 764.51ms
+- ⏱️ Response Time: 871.12ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the provided context, the heart-healthy meal options are:
+- 💬 Answer Preview: Based on the provided context, the following meal options are heart-healthy:
 
-1. Grilled Salmon with Quinoa: This meal provides approximately 25 grams of high-quality protein and 2.3 grams of omega-3 fatty acid...
+1. Grilled Salmon with Quinoa: This meal combines omega-3 rich fatty fish (salmon) with a complete protein grain (quinoa),...
 
 ### Cultural Exploration
 
 **Query 1:** "traditional comfort foods"
-- ⏱️ Response Time: 677.2ms
+- ⏱️ Response Time: 976.93ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the provided context, traditional comfort foods from Lahore would be:
+- 💬 Answer Preview: Based on the provided context, the traditional comfort foods mentioned are:
 
-1. Paya Gosht: This dish is particularly popular during winter months and is often consumed at dawn during Ramadan, indi...
+1. Japanese Beef Curry Rice (Kare Raisu)
+2. Southern Mac and Cheese
+3. Chicken Pot Pie
+
+These dishes are described as belov...
 
 **Query 2:** "authentic street food dishes"
-- ⏱️ Response Time: 524.8ms
+- ⏱️ Response Time: 710.97ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the provided context, the authentic street food dishes mentioned are:
+- 💬 Answer Preview: Based on the provided context, the three authentic street food dishes mentioned are:
 
-1. Seekh Kebab (a popular Lahore appetizer)
-2. Tteokbokki (a popular Korean street food)
-3. Karahi Gosht (a vibrant, aro...
+1. Elote (Mexico)
+2. Seekh Kebab (Lahore, Pakistan)
+3. Tteokbokki (Korea)
+
+These dishes are described as quintesse...
 
 **Query 3:** "festive celebration meals"
-- ⏱️ Response Time: 854.12ms
+- ⏱️ Response Time: 712.22ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the provided context, festive celebration meals can be associated with the following dishes:
+- 💬 Answer Preview: Based on the provided context, it appears that all three dishes (Nasi lemak, Paella, and Haleem) are associated with festive celebrations.
 
-1. Paella (Spanish): It's a traditional Spanish dish often served during festive celebrations, es...
+- Nasi lemak is Malaysia's national dish, implying its signi...
 
 ### Cooking Method
 
 **Query 1:** "dishes that can be grilled"
-- ⏱️ Response Time: 535.31ms
+- ⏱️ Response Time: 711.46ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the provided context, the dish that can be grilled is Seekh Kebab. It is described as being "molded onto long metal skewers and grilled over charcoal" which gives it a smoky and charred exter...
+- 💬 Answer Preview: Based on the given context, the following dishes can be grilled:
+
+1. Mediterranean Grilled Fish with Herbs (the fish is marinated and then grilled to perfection).
+2. Seekh Kebab (the spiced ground mea...
 
 **Query 2:** "slow-cooked tender meals"
-- ⏱️ Response Time: 794.59ms
+- ⏱️ Response Time: 2095.08ms
 - 📄 Documents Retrieved: 3
 - 💬 Answer Preview: Based on the provided context, slow-cooked tender meals include:
 
-1. Haleem (slow-cooked meat and lentil stew)
-2. Paella (Spanish rice dish)
-   - Paella is not a slow-cooked tender meal in the traditi...
+1. Haleem (a slow-cooked meat and lentil stew popular during Ramadan in Lahore, where beef or lamb is simmered with split peas, lentil...
 
 **Query 3:** "fresh raw preparations"
-- ⏱️ Response Time: 815.64ms
+- ⏱️ Response Time: 3768.93ms
 - 📄 Documents Retrieved: 3
-- 💬 Answer Preview: Based on the provided context, it seems like you're looking for information about raw or fresh preparations related to the mentioned dishes. However, since 'Haleem' is a slow-cooked dish, it's unlikel...
+- 💬 Answer Preview: Based on the provided context, the fresh raw preparations are those of: 
 
----
-
-## Quality Assessment: Answer Accuracy & Relevance
-
-### Evaluation Methodology
-Each query was evaluated on two criteria:
-- **Retrieval Relevance (1-5):** Did the system find appropriate documents?
-- **Answer Accuracy (1-5):** Did the LLM provide correct, helpful information?
-
-### Quality Scores by Category
-
-| Category | Query | Retrieval Relevance | Answer Accuracy | Notes |
-|----------|-------|---------------------|-----------------|-------|
-| **Semantic Similarity** | "healthy Mediterranean options" | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐⭐ (5/5) | Correctly identified Greek Salad with Chickpeas |
-| | "light and refreshing summer dishes" | ⭐⭐⭐⭐ (4/5) | ⭐⭐⭐⭐ (4/5) | Good recommendations, slight tangent on Paneer |
-| | "warm comforting winter meals" | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐⭐ (5/5) | Perfect match with Paya Gosht for winter |
-| **Multi-Criteria** | "spicy vegetarian Asian dishes" | ⭐⭐⭐⭐ (4/5) | ⭐⭐⭐⭐ (4/5) | Adapted non-veg dishes to vegetarian suggestions |
-| | "quick easy breakfast options" | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐⭐ (5/5) | Keema Paratha correctly identified as breakfast |
-| | "creamy pasta dishes from Italy" | ⭐⭐⭐ (3/5) | ⭐⭐⭐⭐ (4/5) | Limited pasta in DB; used general knowledge well |
-| **Nutritional** | "high-protein low-carb foods" | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐⭐ (5/5) | Accurate protein values cited (31g/100g chicken) |
-| | "foods rich in vitamins and antioxidants" | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐⭐ (5/5) | Specific vitamin content mentioned (89mg Vit C) |
-| | "heart-healthy meal options" | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐⭐ (5/5) | Omega-3 content accurately reported |
-| **Cultural Exploration** | "traditional comfort foods" | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐⭐ (5/5) | Cultural context (Lahore, Ramadan) included |
-| | "authentic street food dishes" | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐⭐ (5/5) | Multiple cuisines represented (Korean, Pakistani) |
-| | "festive celebration meals" | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐⭐ (5/5) | Cultural significance of Paella explained |
-| **Cooking Method** | "dishes that can be grilled" | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐⭐ (5/5) | Seekh Kebab grilling method accurately described |
-| | "slow-cooked tender meals" | ⭐⭐⭐⭐⭐ (5/5) | ⭐⭐⭐⭐ (4/5) | Correctly identified Haleem; Paella correction noted |
-| | "fresh raw preparations" | ⭐⭐⭐ (3/5) | ⭐⭐⭐ (3/5) | Limited raw dishes in DB; acknowledged gap |
-
-### Quality Summary
-
-| Metric | Score | Percentage |
-|--------|-------|------------|
-| **Average Retrieval Relevance** | 4.5 / 5 | 90% |
-| **Average Answer Accuracy** | 4.5 / 5 | 90% |
-| **Overall Quality Score** | 4.5 / 5 | **90%** |
-
-### Cloud vs Local Quality Comparison
-
-| Aspect | Cloud (Groq) | Local (Ollama) | Winner |
-|--------|--------------|----------------|--------|
-| Response Coherence | Excellent | Good | ☁️ Cloud |
-| Factual Accuracy | High | High | Tie |
-| Answer Completeness | Detailed | Detailed | Tie |
-| Hallucination Rate | Low | Low | Tie |
-| Response Format | Well-structured | Well-structured | Tie |
-| Speed to Answer | **806ms** | 23,691ms | ☁️ Cloud |
-
-### Quality Observations
-
-#### Strengths ✅
-1. **Accurate Nutritional Data:** Specific values (protein grams, vitamin content) correctly cited from database
-2. **Cultural Awareness:** Regional context and traditions accurately represented
-3. **Cooking Method Understanding:** Correctly matched queries to appropriate preparation techniques
-4. **Multi-Language Cuisine Coverage:** Successfully retrieved Thai, Korean, Spanish, Pakistani, Mediterranean dishes
-
-#### Areas for Improvement 🔧
-1. **Vegetarian Options:** Limited vegetarian dishes required LLM to adapt non-veg recommendations
-2. **Italian Cuisine:** Database could benefit from more pasta/Italian dishes
-3. **Raw Preparations:** Few raw/fresh dishes in current database
-
-#### Recommendations for Database Enhancement
-- Add more vegetarian/vegan options across cuisines
-- Include Italian pasta dishes (Carbonara, Alfredo, etc.)
-- Add fresh salads and raw preparations (Ceviche, Tartare, etc.)
+1. Shallots
+2. Garlic
+3. Galangal 
+4. Chilies 
+5. Fresh naan bread (served with Haleem)
+6. Sliced onions (served with Haleem)
+...
 
 ---
 
